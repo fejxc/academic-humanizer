@@ -63,7 +63,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/AIScientists-Dev/academic-humanizer ~/.claude/skills/academic-humanizer
+git clone https://github.com/fejxc/academic-humanizer ~/.claude/skills/academic-humanizer
 ```
 
 它就是一个 `SKILL.md` 加示例文件，也能作为技能或系统提示词用于 **Codex** 和 **MorphMind**。把你的 agent 指向 `SKILL.md` 即可。
@@ -105,7 +105,7 @@ MIT。
 
 ## Star 历史
 
-<a href="https://www.star-history.com/#aiscientists-dev/academic-humanizer&Date"><img src="https://api.star-history.com/svg?repos=aiscientists-dev/academic-humanizer&type=Date" alt="Star history of academic-humanizer" width="600"></a>
+<a href="https://www.star-history.com/#fejxc/academic-humanizer&Date"><img src="https://api.star-history.com/svg?repos=fejxc/academic-humanizer&type=Date" alt="Star history of academic-humanizer" width="600"></a>
 
 ## 关注作者
 

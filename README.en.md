@@ -84,7 +84,7 @@ example, an NIH Specific Aims page, and a funded NSF CAREER summary. Chinese the
 ## Install
 
 ```bash
-git clone https://github.com/AIScientists-Dev/academic-humanizer ~/.claude/skills/academic-humanizer
+git clone https://github.com/fejxc/academic-humanizer ~/.claude/skills/academic-humanizer
 ```
 
 It is a plain `SKILL.md` plus examples, so it also runs as a skill or system prompt for **Codex** and
@@ -140,7 +140,7 @@ MIT.
 
 ## Star history
 
-<a href="https://www.star-history.com/#aiscientists-dev/academic-humanizer&Date"><img src="https://api.star-history.com/svg?repos=aiscientists-dev/academic-humanizer&type=Date" alt="Star history of academic-humanizer" width="600"></a>
+<a href="https://www.star-history.com/#fejxc/academic-humanizer&Date"><img src="https://api.star-history.com/svg?repos=fejxc/academic-humanizer&type=Date" alt="Star history of academic-humanizer" width="600"></a>
 
 ## Follow the author
 
