@@ -1,12 +1,12 @@
 ---
 name: academic-humanizer
-version: 0.3.3
+version: 0.4.0
 description: |
-  Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
-  funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
-  conventions, match claims to evidence (and, for proposals, claims to feasibility), and match the
-  author's own voice. It never changes a number, result, or citation, and it is not for evading
-  AI-use disclosure. Use when editing AI-assisted academic prose or grant proposals.
+  Improve the clarity and voice of AI-assisted academic writing (English papers, Chinese Master's/PhD
+  theses, abstracts, rebuttals) and funding proposals (NSF/NIH): preserve scholarly conventions,
+  match claims to evidence, eliminate AI tells, translationese, and excessive punctuation (parentheses,
+  quotation marks, prose dashes). Never changes any number, result, equation, or citation, and is not
+  for evading AI-use disclosure. Use when editing or polishing academic prose, 中文学位论文、摘要、实验分析或去 AI 味润色.
 license: MIT
 compatibility: claude-code codex morphmind opencode
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion]
@@ -171,6 +171,8 @@ and (b) does the verb match the strength of that evidence?
   Prefer ranges (e.g., "2--6%") over single averaged values unless the averaging method is stated, and
   attribute each number to its method, metric, and baseline. When comparing, lead with the comparison
   against the strongest competitor, not the trivial baseline.
+- **Statistical-significance gate ("significantly" / "显著"):** Only use "significantly" or "显著" when the source text provides a p-value, confidence interval, or named statistical test (e.g., Holm-corrected paired test). Otherwise downgrade to neutral verbs ("improves", "outperforms", "提升", "提高", "优于").
+- **LaTeX and symbol preservation:** When editing `.tex` or mixed math prose, keep all `\cite{}`, `\ref{}`, `\label{}`, equations, dataset names, model names, and numeric values verbatim.
 
 ---
 
@@ -181,78 +183,27 @@ them. Match the venue's register too (e.g., ICLR/NeurIPS: terse, direct, results
 more expository). Absent a sample, default to clean, precise, venue-appropriate prose, not the casual,
 opinionated voice of a general-purpose humanizer.
 
-## Layer 6: Funding-proposal mode (NSF, NIH)
-A proposal is not a paper. It is sold on **vision plus feasibility**, not on finished results, and
-reviewers score it. The register shift matters: ambition language that the paper layers would trim
-("long-term goal", "pioneer", "transformative", "establish a foundation") is *appropriate and expected*
-here, provided a credible plan and evidence back it. So in proposal mode, **do not flatten the vision**;
-enforce a different discipline instead: **claim <-> feasibility**.
+## Layer 6: Chinese Academic & Thesis Mode (中文学位论文与中文学术润色)
+When editing Chinese academic manuscripts (学位论文摘要、绪论、方法、实验分析、系统实现、总结展望), apply all rules from Layers 1-5 plus the following Chinese-specific constraints:
 
-### 6.1 Know the structure; the score lives in the first pages
-Reviewers form a score from the opening, then skim the rest to confirm it. Put most editing effort there.
-- **NSF.** A one-page **Project Summary** with the three review-criteria heads spelled out:
-  **Overview**, **Intellectual Merit**, **Broader Impacts**, each self-contained. The Project
-  Description then opens with **long-term vision -> this proposal's goal -> the gap -> the specific
-  thrusts/aims -> the payoff**, ideally within the first 1--2 pages, with one overview figure. Broader
-  Impacts must be substantive and integrated, never an afterthought.
-- **NIH (R01).** The **Specific Aims page is the whole proposal in one page**, and is the most-read,
-  most-decisive page. Standard arc: (1) opening: the problem, what is known, the **gap / critical need**;
-  (2) the **long-term goal** and the **central hypothesis** with its rationale; (3) "**The objective of
-  this application is...**" plus how the hypothesis was formed; (4) **2--3 Aims**, each a one-line goal +
-  a phrase on approach + the expected outcome; (5) a **payoff** paragraph: what changes if it succeeds.
-  Then **Significance, Innovation, Approach** as separately scored sections.
+### 6.1 Chinese AI tells & translationese (remove or rewrite)
+- **Formulaic openers and hollow closings:** Cut or replace "随着……的快速发展/持续推进", "近年来……受到广泛关注", "作为……的核心任务", "具备良好的可复现性与扩展能力", "为……奠定了坚实基础". Start directly with the task definition, concrete problem, or gap.
+- **Mechanical connective chains:** Do not stack consecutive sentences with "首先……其次……进一步地……", "一方面……另一方面……在此基础上……", or repeated "此外……同时……". Use topic-led transitions instead.
+- **Translationese and awkward coined jargon:** Replace literal English calques and cryptic compressed terms with natural Chinese scholarly prose: e.g., "配方" (recipe) -> "策略/方案", "检查点" (checkpoint) -> "模型权重", overused "范式/赋能/抓手" -> concrete nouns/verbs, and unpack opaque coined compounds (e.g., "双层失配", "融合税") into plain explanations when first introduced in an abstract or overview.
+- **Overlong sentences:** Split Chinese sentences exceeding ~55 characters or 3+ nested clauses into concise, single-idea sentences.
 
-### 6.2 First-3-pages primacy (edit these hardest)
-By the end of page 1 (NIH Aims) or pages ~2--3 (NSF), the reader must already hold: the **hook** (why it
-matters, concretely), the **gap** (what is missing and the cost of the gap), the **central idea** (your
-approach in one sentence), the **aims/thrusts** (crisp and parallel), and the **payoff**. If any is
-missing or buried, fix that before touching later sections. A reviewer unconvinced by page 3 does not
-recover on page 10.
+### 6.2 Punctuation & clean-prose constraints
+- **No prose dashes (`——` or `-`):** Remove all dashes used as punctuation. Keep hyphens only inside fixed technical identifiers, model names, metrics, or standards (e.g., `MVF-QD`, `Cond-AP`, `SHA-256`).
+- **Minimize parentheses `（）`:** Integrate acronyms, examples, p-values, and metric deltas directly into the sentence flow instead of clustering numbers inside multiple parentheticals.
+- **Avoid unnecessary quotation marks `“”`:** Do not wrap ordinary concepts or newly coined terms in quotation marks; state the meaning directly.
 
-### 6.3 Proposal-specific weak moves to fix
-- **Vague importance.** *Watch:* "this is an important/timely problem", "X has many applications".
-  **Before:** *Understanding this problem is critically important.*
-  **After:** *Without bounds on how measurement noise propagates to diagnosis, clinical models are tuned by
-  trial and error, the inefficiency this proposal removes.*
-- **Method-as-aim** (an aim naming a technique instead of a question or outcome).
-  **Before:** *Aim 2: Apply transfer learning to the dataset.*
-  **After:** *Aim 2: Determine whether fusing wearable and lab signals improves early detection, and for
-  which patient subgroups it helps or hurts.*
-- **Dominoed aims** (Aim 2/3 collapse if Aim 1 fails; reviewers flag this as fragile). *Fix:* phrase
-  aims as **parallel and independently valuable**; where one depends on another, state the fallback.
-- **Ambition without feasibility.** Every bold claim needs a footing: preliminary data, a prior
-  result/publication, a classical theorem you build on, or a collaborator/letter. *Fix:* attach the
-  evidence beside the claim ("our preliminary result in Fig. X shows...", "building on a classical minimax
-  lower bound...").
-- **Boilerplate Broader Impacts / training plan.** *Watch:* "we will mentor students and disseminate via
-  talks and papers." *Fix:* make it concrete, enumerated, and tied to the research: specific programs,
-  named courses or tools, measurable outreach.
-- **Hedged central hypothesis.** The Aims-page hypothesis is a falsifiable commitment, not "we will
-  explore whether possibly...". Calibrated hedging belongs in the Approach's interpretation, not the
-  central claim.
+### 6.3 Section-level discipline for Chinese theses
+- **Abstract & Introduction (摘要与绪论):** Lead with the task and concrete technical bottlenecks; state methods and verified results plainly without promotional adjectives ("极度", "高昂", "大幅", "良好").
+- **Experiments (实验分析):** Strictly enforce the significance gate (Layer 4); attribute every gain to its exact dataset, metric, and comparator.
+- **System Implementation (系统实现):** Replace subjective claims ("架构优雅", "扩展性强") with concrete measured facts (exact match counts, latency in ms, isolation modes, hash verification).
 
-### 6.4 Preserve and deploy (funded-proposal craft)
-These read as strength; keep or add them rather than editing them out.
-- **Vision/ambition framing**: a bold long-term goal up front, with this proposal as one principled step
-  toward it.
-- **Run-in lead-ins for scannability**: bold/italic **Goal:**, **Motivation:**, **Innovation:**,
-  *Thrust/Aim N (one-line mission):*. Reviewers skim; visible structure earns time.
-- **A concrete running example or protagonist** to make an abstract method vivid and consistent across aims.
-- **Sharp challenge/aim statements posed as questions**: a crisp open question reads as a well-posed
-  problem (a boxed or set-off question per aim works well).
-- **Anchoring novel work in deep, named classical results** to signal rigor and lineage: a known
-  inequality, capacity notion, or test that the new method generalizes.
-- **Foreground the team's standing as feasibility evidence**: prior funded work, preliminary results,
-  publications, collaborators, and demonstration partners belong *early*, as proof the plan is executable.
-  A real track record is evidence, not boasting; place it where it de-risks the aims. *(Use only the PI's
-  own real, supplied record; never invent funding, results, partners, or letters.)*
-
-### 6.5 Claim <-> feasibility (the proposal analog of Layer 4)
-For every aim and promised outcome, check: is the ambition matched by a credible means, such as
-preliminary data, a prior method, a classical foundation, a collaborator, or staged de-risking? If yes,
-keep the ambitious verb. If no, attach the missing evidence or scale the claim to what the plan supports.
-Never invent preliminary results, prior funding, partners, or letters; if the support does not exist, flag
-the gap for the author rather than papering over it.
+### 6.4 Funding-proposal mode (NSF, NIH)
+When editing NSF or NIH grant proposals, read and apply `references/grant-proposals.md` instead of the paper/thesis trimming rules for vision statements.
 
 ---
 
