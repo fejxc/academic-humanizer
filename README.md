@@ -3,8 +3,8 @@
 <img src="assets/banner.svg" alt="Academic Humanizer: personalized editing for AI-assisted academic drafts, keeping your voice and every claim, number, and citation intact" width="860">
 
 [![license](https://img.shields.io/badge/license-MIT-2f8f57?style=flat-square)](LICENSE)
-&nbsp;![version](https://img.shields.io/badge/version-0.3.2-2f8f57?style=flat-square)
-&nbsp;![skill](https://img.shields.io/badge/skill-papers_and_grant_proposals-1c1a15?style=flat-square)
+&nbsp;![version](https://img.shields.io/badge/version-0.4.0-2f8f57?style=flat-square)
+&nbsp;![skill](https://img.shields.io/badge/skill-papers_theses_and_grant_proposals-1c1a15?style=flat-square)
 &nbsp;![built by](https://img.shields.io/badge/built_by-NSF,_CAREER,_NIH_R01-555?style=flat-square)
 
 </div>
@@ -59,7 +59,8 @@ disclosure policy of the venue you submit to.
 > network management.
 
 **More before/after passes** are in [`examples/before-after.md`](examples/before-after.md): a general
-example, an NIH Specific Aims page, and a funded NSF CAREER summary.
+example, an NIH Specific Aims page, and a funded NSF CAREER summary. Chinese thesis examples
+(学位论文摘要、系统实现段落) are in [`examples/before-after-zh.md`](examples/before-after-zh.md).
 
 ---
 
@@ -70,8 +71,13 @@ example, an NIH Specific Aims page, and a funded NSF CAREER summary.
   vague magnitudes become attributed ranges.
 - **Leaves real scholarship alone:** evidence-tied hedging, passive voice where it fits, `we`,
   definitions, symbols, and every citation. It doesn't change a number or a reference.
+- **Has a separate mode for Chinese academic & thesis writing (中文学位论文):** removes translationese
+  and template openers ("随着……的快速发展"), strips decorative dashes, parentheses, and quotation
+  marks, enforces the significance gate ("显著" requires a reported test), and keeps every model name,
+  dataset, and number verbatim.
 - **Has a separate mode for grant proposals (NSF, NIH):** it keeps the vision a paper would trim, and
-  spends most of the effort on the first pages, since that's what reviewers score.
+  spends most of the effort on the first pages, since that's what reviewers score. The full playbook
+  lives in [`references/grant-proposals.md`](references/grant-proposals.md), loaded via Layer 6.4.
 
 ## Install
 
@@ -99,12 +105,15 @@ personalized, not a one-size-fits-all filter.
 ## How it works
 
 Six layers: general AI-tell catalog → academic-specific tells → preserve scholarly conventions →
-claim↔evidence matching → voice/venue calibration → funding-proposal mode (NSF/NIH structure,
-first-page primacy, claim↔feasibility). The audit→rewrite loop is defined in [`SKILL.md`](SKILL.md).
+claim↔evidence matching (with a statistical-significance gate and LaTeX/symbol preservation) →
+voice/venue calibration → Chinese academic & thesis mode (translationese, punctuation, section-level
+discipline). NSF/NIH proposal mode lives in [`references/grant-proposals.md`](references/grant-proposals.md)
+and is applied from Layer 6.4. The audit→rewrite loop is defined in [`SKILL.md`](SKILL.md).
 
 ## References
 
-Layer 6 distills the *stable* structure of NSF and NIH proposals. For current, binding requirements
+The grant-proposal reference ([`references/grant-proposals.md`](references/grant-proposals.md)) distills
+the *stable* structure of NSF and NIH proposals. For current, binding requirements
 (page limits, formatting, deadlines), consult the source:
 
 - NSF: [Proposal & Award Policies & Procedures Guide (PAPPG)](https://www.nsf.gov/policies/pappg)
