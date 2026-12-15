@@ -145,7 +145,8 @@ A general humanizer flattens legitimate scholarly constructs. Keep them.
 - **Evidence-tied hedging is correct and required.** Keep "suggests", "is consistent with", "we
   hypothesize that", "may indicate", "appears to" when the claim is genuinely uncertain.
   *Wrong fix:* turning *"the results suggest X"* into *"the results prove X"*: this manufactures
-  over-claiming. Keep the calibrated verb.
+  over-claiming. Keep the calibrated verb, while stripping self-deprecation, excuse-making, and stacked
+  vague hedges (see 2.9 and 6.4).
 - **Passive voice** is fine when the actor is irrelevant: *"Samples were normalized to total protein."*
 - **First-person plural "we"** is standard; do not rewrite to avoid it.
 - **Semicolons and an occasional triple** are fine in moderation. Em-dashes are the exception: remove
@@ -198,11 +199,19 @@ When editing Chinese academic manuscripts (学位论文摘要、绪论、方法�
 - **Avoid unnecessary quotation marks `“”`:** Do not wrap ordinary concepts or newly coined terms in quotation marks; state the meaning directly.
 
 ### 6.3 Section-level discipline for Chinese theses
-- **Abstract & Introduction (摘要与绪论):** Lead with the task and concrete technical bottlenecks; state methods and verified results plainly without promotional adjectives ("极度", "高昂", "大幅", "良好").
+- **Abstract & Introduction (摘要与绪论):** Lead with the task and concrete technical bottlenecks; state methods and verified results plainly without promotional adjectives ("极度", "高昂", "大幅", "良好") or apologetic disclaimers ("初步尝试", "水平有限").
 - **Experiments (实验分析):** Strictly enforce the significance gate (Layer 4); attribute every gain to its exact dataset, metric, and comparator.
-- **System Implementation (系统实现):** Replace subjective claims ("架构优雅", "扩展性强") with concrete measured facts (exact match counts, latency in ms, isolation modes, hash verification).
+- **System Implementation (系统实现):** Replace subjective claims ("架构优雅", "扩展性强") and toy-demo hedging ("原型系统", "基本满足日常演示") with concrete measured facts (exact match counts, latency in ms, isolation modes, hash verification).
+- **Discussion & Conclusion (讨论与总结展望):** Lead with verified findings; place genuine methodological boundaries in a dedicated closing limitations paragraph rather than scattering self-doubt throughout the thesis.
 
-### 6.4 Funding-proposal mode (NSF, NIH)
+### 6.4 Anti-defensive discipline (反防御性表述)
+When editing Chinese theses (especially blind-review drafts), read `references/anti-defensive-zh.md` for the full taxonomy and rewrite patterns. Strip defensive phrasing without sliding into over-claiming (Layer 4):
+- **Remove self-deprecation and non-acknowledgment apologies:** Cut "水平有限", "时间仓促", "初步尝试", "粗浅探讨", "仅供参考" from abstracts, introductions, and conclusions.
+- **Replace external excuses with positive scope framing:** Cut "由于时间有限", "受限于算力/经费/实验条件", and "限于篇幅". Reframe constraints as intentional research scope (e.g., edge-side lightweight evaluation, purposive sampling, or moving detailed derivations to an appendix).
+- **Cut stacked vague hedges and hedging-the-hedges:** Eliminate chains like "在一定程度上初步表明，或许能够较为有效地……" and fence-sitting comparisons ("各方法各有优劣"). State exact metrics, test conditions, or failure modes instead.
+- **Turn boilerplate AI limitation checklists into concrete boundaries:** Replace generic closings ("虽然取得了一定成果，但仍存在诸多不足：数据量有限、泛化性待提升……") with 1--2 specific, assumption-tied boundaries and actionable next steps, while preserving all real empirical caveats.
+
+### 6.5 Funding-proposal mode (NSF, NIH)
 When editing NSF or NIH grant proposals, read and apply `references/grant-proposals.md` instead of the paper/thesis trimming rules for vision statements.
 
 ---

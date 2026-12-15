@@ -62,7 +62,7 @@ disclosure policy of the venue you submit to.
 
 **More before/after passes** are in [`examples/before-after.md`](examples/before-after.md): a general
 example, an NIH Specific Aims page, and a funded NSF CAREER summary. Chinese thesis examples
-(学位论文摘要、系统实现段落) are in [`examples/before-after-zh.md`](examples/before-after-zh.md).
+(abstract, system implementation, and anti-defensive rewriting) are in [`examples/before-after-zh.md`](examples/before-after-zh.md).
 
 ---
 
@@ -73,13 +73,14 @@ example, an NIH Specific Aims page, and a funded NSF CAREER summary. Chinese the
   vague magnitudes become attributed ranges.
 - **Leaves real scholarship alone:** evidence-tied hedging, passive voice where it fits, `we`,
   definitions, symbols, and every citation. It doesn't change a number or a reference.
-- **Has a separate mode for Chinese academic & thesis writing (中文学位论文):** removes translationese
-  and template openers ("随着……的快速发展"), strips decorative dashes, parentheses, and quotation
-  marks, enforces the significance gate ("显著" requires a reported test), and keeps every model name,
-  dataset, and number verbatim.
+- **Has a separate mode for Chinese academic & thesis writing (中文学位论文):** removes translationese,
+  template openers ("随着……的快速发展"), and defensive disclaimers ("水平有限", "限于篇幅",
+  "一定程度上"; see [`references/anti-defensive-zh.md`](references/anti-defensive-zh.md)), strips
+  decorative dashes, parentheses, and quotation marks, enforces the significance gate ("显著"
+  requires a reported test), and keeps every model name, dataset, and number verbatim.
 - **Has a separate mode for grant proposals (NSF, NIH):** it keeps the vision a paper would trim, and
   spends most of the effort on the first pages, since that's what reviewers score. The full playbook
-  lives in [`references/grant-proposals.md`](references/grant-proposals.md), loaded via Layer 6.4.
+  lives in [`references/grant-proposals.md`](references/grant-proposals.md), loaded via Layer 6.5.
 
 ## Install
 
@@ -109,8 +110,10 @@ personalized, not a one-size-fits-all filter.
 Six layers: general AI-tell catalog → academic-specific tells → preserve scholarly conventions →
 claim↔evidence matching (with a statistical-significance gate and LaTeX/symbol preservation) →
 voice/venue calibration → Chinese academic & thesis mode (translationese, punctuation, section-level
-discipline). NSF/NIH proposal mode lives in [`references/grant-proposals.md`](references/grant-proposals.md)
-and is applied from Layer 6.4. The audit→rewrite loop is defined in [`SKILL.md`](SKILL.md).
+and anti-defensive discipline). The Chinese anti-defensive playbook lives in
+[`references/anti-defensive-zh.md`](references/anti-defensive-zh.md) (Layer 6.4), and NSF/NIH
+proposal mode lives in [`references/grant-proposals.md`](references/grant-proposals.md) (Layer 6.5).
+The audit→rewrite loop is defined in [`SKILL.md`](SKILL.md).
 
 ## References
 

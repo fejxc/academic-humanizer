@@ -48,7 +48,7 @@
 > adaptation, soft supervision, and cross-domain knowledge. We demonstrate it on autonomous driving and
 > network management.
 
-**更多修改前后对照**见 [`examples/before-after.md`](examples/before-after.md)：一个通用示例、一份 NIH Specific Aims 页，以及一份获批的 NSF CAREER 项目摘要。中文学位论文示例（摘要、系统实现段落）见 [`examples/before-after-zh.md`](examples/before-after-zh.md)。
+**更多修改前后对照**见 [`examples/before-after.md`](examples/before-after.md)：一个通用示例、一份 NIH Specific Aims 页，以及一份获批的 NSF CAREER 项目摘要。中文学位论文示例（摘要、系统实现、反防御性表述改写）见 [`examples/before-after-zh.md`](examples/before-after-zh.md)。
 
 ---
 
@@ -57,8 +57,8 @@
 - **提升清晰度、回归作者声音：** 修剪通用 AI 措辞（"paves the way"、"extensive experiments"、"to the best of our knowledge"、"In recent years..."、delve/underscore/tapestry、三段式堆叠、超长句、破折号），让稿子更接近作者本人的风格。
 - **论断与证据绑定：** 动词强度不超过数据（`prove` → `show empirically`），模糊的程度词变成有出处的区间。
 - **不动真正的学术内容：** 有证据支撑的谨慎表述、恰当的被动语态、we、定义、符号和所有引文原样保留，不改任何数字和参考文献。
-- **中文学术与学位论文专用模式（中文学位论文）：** 去除翻译腔和模板化开头（"随着……的快速发展"），清理装饰性破折号、括号和引号，执行显著性门控（"显著"必须有统计检验支撑），模型名、数据集名与数值一字不改。
-- **基金申请书专用模式（NSF、NIH）：** 保留论文层面会被修剪的愿景表述，把主要精力放在前几页——那才是评审打分的依据。完整指南见 [`references/grant-proposals.md`](references/grant-proposals.md)，经 Layer 6.4 加载。
+- **中文学术与学位论文专用模式（中文学位论文）：** 去除翻译腔、模板化开头（"随着……的快速发展"）及防御性免责套话（"水平有限"、"限于篇幅"、"一定程度上"、"算力受限"等，详见 [`references/anti-defensive-zh.md`](references/anti-defensive-zh.md)），清理装饰性破折号、括号和引号，执行显著性门控（"显著"必须有统计检验支撑），模型名、数据集名与数值一字不改。
+- **基金申请书专用模式（NSF、NIH）：** 保留论文层面会被修剪的愿景表述，把主要精力放在前几页——那才是评审打分的依据。完整指南见 [`references/grant-proposals.md`](references/grant-proposals.md)，经 Layer 6.5 加载。
 
 ## 安装
 
@@ -82,7 +82,7 @@ git clone https://github.com/fejxc/academic-humanizer ~/.claude/skills/academic-
 
 ## 工作原理
 
-六个层次：通用 AI 痕迹清单 → 学术专用痕迹 → 保留学术惯例 → 论断↔证据匹配（含显著性门控与 LaTeX/符号保留）→ 声音/期刊校准 → 中文学术与学位论文模式（翻译腔、标点、章节纪律）。NSF/NIH 申请书模式位于 [`references/grant-proposals.md`](references/grant-proposals.md)，经 Layer 6.4 应用。审计→改写的流程定义在 [`SKILL.md`](SKILL.md)。
+六个层次：通用 AI 痕迹清单 → 学术专用痕迹 → 保留学术惯例 → 论断↔证据匹配（含显著性门控与 LaTeX/符号保留）→ 声音/期刊校准 → 中文学术与学位论文模式（翻译腔、标点、章节纪律与反防御性表述）。反防御性表述详表见 [`references/anti-defensive-zh.md`](references/anti-defensive-zh.md)（经 Layer 6.4 应用），NSF/NIH 申请书模式位于 [`references/grant-proposals.md`](references/grant-proposals.md)（经 Layer 6.5 应用）。审计→改写的流程定义在 [`SKILL.md`](SKILL.md)。
 
 ## 参考资料
 
