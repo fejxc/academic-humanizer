@@ -185,24 +185,27 @@ more expository). Absent a sample, default to clean, precise, venue-appropriate 
 opinionated voice of a general-purpose humanizer.
 
 ## Layer 6: Chinese Academic & Thesis Mode (中文学位论文与中文学术润色)
-When editing Chinese academic manuscripts (学位论文摘要、绪论、方法、实验分析、系统实现、总结展望), apply all rules from Layers 1-5 plus the following Chinese-specific constraints:
+When editing Chinese academic manuscripts (学位论文摘要、绪论、文献综述、方法、实验分析、系统实现、总结展望), apply all rules from Layers 1-5 plus the following Chinese-specific constraints, and consult `references/chinese-thesis-pitfalls.md` for common Chinese Master's thesis defects and author-flagging items:
 
-### 6.1 Chinese AI tells & translationese (remove or rewrite)
-- **Formulaic openers and hollow closings:** Cut or replace "随着……的快速发展/持续推进", "近年来……受到广泛关注", "作为……的核心任务", "具备良好的可复现性与扩展能力", "为……奠定了坚实基础". Start directly with the task definition, concrete problem, or gap.
+### 6.1 Chinese AI tells, translationese & AIGC-rewrite corruption (remove or guard)
+- **Formulaic openers, grand narratives & hollow closings:** Cut or replace "随着……的快速发展/持续推进", "近年来……受到广泛关注", "百年未有之大变局", "作为……的核心任务", "具备良好的可复现性与扩展能力", "为……奠定了坚实基础". Start directly with the task definition, concrete problem, or gap.
 - **Mechanical connective chains:** Do not stack consecutive sentences with "首先……其次……进一步地……", "一方面……另一方面……在此基础上……", or repeated "此外……同时……". Use topic-led transitions instead.
 - **Translationese and awkward coined jargon:** Replace literal English calques and cryptic compressed terms with natural Chinese scholarly prose: e.g., "配方" (recipe) -> "策略/方案", "检查点" (checkpoint) -> "模型权重", overused "范式/赋能/抓手" -> concrete nouns/verbs, and unpack opaque coined compounds (e.g., "双层失配", "融合税") into plain explanations when first introduced in an abstract or overview.
-- **Overlong sentences:** Split Chinese sentences exceeding ~55 characters or 3+ nested clauses into concise, single-idea sentences.
+- **Overlong sentences without mechanical chopping:** Split Chinese sentences exceeding ~55 characters or 3+ nested clauses into concise, single-idea sentences while preserving logical connectors (do not chop into choppy fragments).
+- **Zero synonym-corrupted technical terms (反机械降重词表污染):** Never paraphrase or "de-duplicate" fixed domain terms, algorithm names, acronyms, metrics, or national/industry standards (e.g., never turn "卷积神经网络" into "卷积闭环网" or alter GB/ISO standard titles). Keep every technical identifier verbatim.
 
 ### 6.2 Punctuation & clean-prose constraints
 - **No prose dashes (`——` or `-`):** Remove all dashes used as punctuation. Keep hyphens only inside fixed technical identifiers, model names, metrics, or standards (e.g., `MVF-QD`, `Cond-AP`, `SHA-256`).
 - **Minimize parentheses `（）`:** Integrate acronyms, examples, p-values, and metric deltas directly into the sentence flow instead of clustering numbers inside multiple parentheticals.
 - **Avoid unnecessary quotation marks `“”`:** Do not wrap ordinary concepts or newly coined terms in quotation marks; state the meaning directly.
 
-### 6.3 Section-level discipline for Chinese theses
-- **Abstract & Introduction (摘要与绪论):** Lead with the task and concrete technical bottlenecks; state methods and verified results plainly without promotional adjectives ("极度", "高昂", "大幅", "良好") or apologetic disclaimers ("初步尝试", "水平有限").
-- **Experiments (实验分析):** Strictly enforce the significance gate (Layer 4); attribute every gain to its exact dataset, metric, and comparator.
-- **System Implementation (系统实现):** Replace subjective claims ("架构优雅", "扩展性强") and toy-demo hedging ("原型系统", "基本满足日常演示") with concrete measured facts (exact match counts, latency in ms, isolation modes, hash verification).
-- **Discussion & Conclusion (讨论与总结展望):** Lead with verified findings; place genuine methodological boundaries in a dedicated closing limitations paragraph rather than scattering self-doubt throughout the thesis.
+### 6.3 Section-level discipline & pitfall flagging for Chinese theses
+- **Abstract & Introduction (摘要与绪论):** Lead with the task and concrete technical bottlenecks; separate research background from theoretical/practical significance (no repetitive padding); write chapter previews as a logical chain rather than "第一章是……，第二章是……"; cut unbacked hype ("国际领先", "填补空白") and apologetic disclaimers ("初步尝试", "水平有限").
+- **Literature Review (文献综述):** Replace chronological/author laundry lists ("张三做了A，李四做了B") with thematic grouping by method or dimension; end with an explicit, verifiable research gap (where prior work fails) rather than praising existing studies indiscriminately.
+- **Experiments & Empirical Analysis (实验与实证分析):** Strictly enforce the significance gate (Layer 4); attribute every gain to its exact dataset, metric, and comparator; pair tables/figures with mechanistic or error interpretation rather than bare "由表可知"; do not equate correlation with causation or extrapolate small-sample findings into universal claims; keep null or negative results with objective attribution.
+- **System Implementation (系统实现):** Distinguish a professional-degree thesis from an engineering user manual; cut click-by-click UI walkthroughs and replace subjective claims ("架构优雅", "扩展性强") or toy-demo hedging ("原型系统", "基本满足日常演示") with problem framing, design trade-offs, and measured facts (counts, latency in ms, isolation modes, hash verification).
+- **Discussion, Conclusion & Recommendations (讨论、结论与对策建议):** Do not copy-paste the abstract or chapter summaries as the conclusion; answer each research question posed in the introduction, tie policy/engineering recommendations directly to empirical findings or measured bottlenecks, and place genuine methodological boundaries in a dedicated closing limitations paragraph.
+- **Flag, never fabricate, structural defects (标出硬伤而非编造):** When editing reveals unsupported novelty claims ("两张皮"), missing baselines/ablations, suspected hallucinated or mismatched citations, out-of-date references, cross-chapter symbol conflicts, unformatted tables/missing axis units, or leaked blind-review metadata (advisor/school/funding IDs), list them explicitly under `Flag for author` instead of inventing fixes.
 
 ### 6.4 Anti-defensive discipline (反防御性表述)
 When editing Chinese theses (especially blind-review drafts), read `references/anti-defensive-zh.md` for the full taxonomy and rewrite patterns. Strip defensive phrasing without sliding into over-claiming (Layer 4):
@@ -218,4 +221,6 @@ When editing NSF or NIH grant proposals, read and apply `references/grant-propos
 
 ## Output
 Return the cleaned text plus a short change report: patterns removed (by type), claims softened or given
-evidence pointers, and any voice/venue notes. Confirm that no number, equation, or citation was altered.
+evidence pointers, any voice/venue notes, and a `Flag for author` list if structural, citation,
+symbol-consistency, or blind-review anonymization defects remain. Confirm that no number, equation,
+technical term, or citation was altered.
