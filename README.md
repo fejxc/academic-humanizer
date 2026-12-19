@@ -6,8 +6,8 @@
 
 [![license](https://img.shields.io/badge/license-MIT-2f8f57?style=flat-square)](LICENSE)
 &nbsp;![version](https://img.shields.io/badge/version-0.6.0-2f8f57?style=flat-square)
-&nbsp;![skill](https://img.shields.io/badge/skill-papers_theses_and_grant_proposals-1c1a15?style=flat-square)
-&nbsp;![built by](https://img.shields.io/badge/built_by-NSF,_CAREER,_NIH_R01-555?style=flat-square)
+&nbsp;![skill](https://img.shields.io/badge/skill-Chinese_Master's_theses-1c1a15?style=flat-square)
+&nbsp;![focus](https://img.shields.io/badge/focus-中文学术论文-555?style=flat-square)
 
 </div>
 
@@ -20,11 +20,9 @@
 
 ## 为什么做这个
 
-我们团队不少人要写论文和基金申请书，后来开始用 AI 辅助起草。问题是 AI 生成的稿子又泛又长：满是"In recent years..."式的开头、夸大的措辞和超长的句子，还会偏离作者本人的声音，丢掉学术写作赖以生存的精确性。
+国内硕士论文使用 AI 辅助写作后，常出现模板化开头、翻译腔、超长句、术语漂移和证据不足的问题。中文学术论文还需要满足学校模板、学科术语、盲审脱敏和章节逻辑等要求。通用的“去 AI 味”工具往往会把谨慎限定、技术术语和研究边界一起删掉。
 
-市面上有叫"humanizer"的工具，但都是给博客和营销文案做的。拿去改论文或 NSF 申请书，它会连同精确性一起抹平——学术写作所依赖的谨慎措辞第一个被牺牲。
-
-于是我们自己攒了一个。校准方法是让 AI 把自己的草稿与我们团队已录用的论文、已获批的申请书逐篇对比，再人工过一遍差异。它并不复杂，也不是为了应付评审、骗过检测器或制造虚假的新颖性。我们想要的只是：AI 辅助的稿子读起来清晰、像作者自己写的，数字、引文和论断原样保留。
+因此，我们把技能重点放在中文学术型硕士论文上。它先审计再润色，优先处理句子长度、中文表达、章节链条和论断证据。它不生成研究结论，不编造内容，也不通过篡改术语来规避查重。
 
 ## 伦理与披露
 
@@ -33,32 +31,27 @@
 ## 看效果
 
 > [!CAUTION]
-> **修改前**（典型的 AI 腔草稿）：
+> **修改前**（中文摘要中的 AI 腔）：
 >
-> In recent years, continual learning has attracted increasing attention and achieved remarkable
-> success. However, existing methods still face crucial challenges. In this proposal, we propose a novel
-> framework that leverages cutting-edge techniques to delve into these intricate problems, paving the way
-> for a transformative paradigm that will revolutionize the field.
+> 随着深度学习技术的快速发展，长文档检索受到了广泛关注。针对上述挑战，本文提出了一种具有良好扩展能力的创新方法，显著提升了检索性能。
 
 > [!TIP]
-> **修改后**（清晰、像作者本人、论断与证据挂钩）：
+> **修改后**（短句、证据明确、术语不变）：
 >
-> Continual learning matters, but today's methods stay empirical and their principles are unclear. That
-> limits reliability and progress. This proposal builds a principled framework on three fronts:
-> adaptation, soft supervision, and cross-domain knowledge. We demonstrate it on autonomous driving and
-> network management.
+> 长文档检索面临语义截断和长尾噪声干扰两类问题。本文提出在线阶段不依赖大模型的双视图检索方法 Dual-Ret。在 Dev100 上，NDCG@10 提升 1.82 个百分点，MRR@10 提升 1.25 个百分点，Recall@50 提升 2.10 个百分点。
 
-**更多修改前后对照**见 [`examples/before-after.md`](examples/before-after.md)：一个通用示例、一份 NIH Specific Aims 页，以及一份获批的 NSF CAREER 项目摘要。中文学位论文示例（摘要、系统实现、反防御性表述、文献综述与对策建议）见 [`examples/before-after-zh.md`](examples/before-after-zh.md)。
+**更多中文修改前后对照**见 [`examples/before-after-zh.md`](examples/before-after-zh.md)，涵盖摘要、系统实现、反防御性表述、文献综述和对策建议。英文论文和基金申请示例仍保留在 [`examples/before-after.md`](examples/before-after.md)。
 
 ---
 
 ## 它做什么
 
-- **提升清晰度、回归作者声音：** 修剪通用 AI 措辞（"paves the way"、"extensive experiments"、"to the best of our knowledge"、"In recent years..."、delve/underscore/tapestry、三段式堆叠、超长句、破折号），让稿子更接近作者本人的风格。
-- **论断与证据绑定：** 动词强度不超过数据（`prove` → `show empirically`），模糊的程度词变成有出处的区间。
-- **不动真正的学术内容：** 有证据支撑的谨慎表述、恰当的被动语态、we、定义、符号和所有引文原样保留，不改任何数字和参考文献。
-- **中文学术与国内学术型硕士论文专用模式：** 去除翻译腔、模板化开头（"随着……的快速发展"）及防御性免责套话（"水平有限"、"限于篇幅"、"一定程度上"、"算力受限"等，详见 [`references/anti-defensive-zh.md`](references/anti-defensive-zh.md)）；按“研究问题—理论依据—方法—证据—结论边界”检查学硕论文链条，保留学校模板和专业术语，不把论文改成项目报告或机械降重文本。对照 [`references/chinese-thesis-pitfalls.md`](references/chinese-thesis-pitfalls.md) 处理文献综述拼盘、实证缺机理、专/学硕定位偏差与 AIGC 机械降重术语污染，并对无法靠润色补齐的硬伤（创新点两张皮、疑似假文献、盲审未脱敏等）以 `Flag for author` 标出而非编造；清理装饰性破折号、括号和引号，执行显著性门控，模型名、数据集名与数值一字不改。
-- **基金申请书专用模式（NSF、NIH）：** 保留论文层面会被修剪的愿景表述，把主要精力放在前几页。完整指南见 [`references/grant-proposals.md`](references/grant-proposals.md)，仅在用户明确处理基金申请书时加载。
+- **中文优先：** 主要服务国内学术型硕士论文，覆盖摘要、绪论、文献综述、方法、实验、讨论和结论。
+- **短句和自然中文：** 清理翻译腔、AIGC 套话、空心动词、中英文混写、括号堆叠、冒号滥用和超长句。
+- **证据边界：** 让论断强度不超过数据、图表、公式或文献支持。没有统计检验时，不把结果写成“显著”。
+- **内容完整性：** 保留数字、单位、公式、技术术语、标准编号、图表信息和引文，不编造数据或文献。
+- **学硕论文审计：** 检查“研究问题—理论依据—方法—证据—结论边界”链条，并对创新点脱节、疑似假文献、符号冲突和盲审信息泄露标记 `Flag for author`。
+- **基金申请模式：** 仍支持 NSF、NIH 等申请书，但属于次要模式，只在用户明确提出时启用。
 
 ## 安装
 
@@ -66,14 +59,14 @@
 git clone https://github.com/fejxc/academic-humanizer ~/.claude/skills/academic-humanizer
 ```
 
-它就是一个 `SKILL.md` 加示例文件，也能作为技能或系统提示词用于 **Codex** 和 **MorphMind**。把你的 agent 指向 `SKILL.md` 即可。
+核心文件是 `SKILL.md`，参考规则位于 `references/`。它可以作为技能或系统提示词用于 **Codex** 和 **MorphMind**。将 agent 指向 `SKILL.md` 即可。
 
 ## 使用
 
 ```
 /academic-humanizer
-[粘贴一节内容，或指向 main.tex]
-# 可选："match my voice from prior_paper.pdf; target venue: ICLR"
+[粘贴一节中文论文内容，或指向论文文件]
+# 可选：提供同一作者的论文样本、学科和学校格式要求
 ```
 
 ## 个性化
@@ -85,6 +78,11 @@ git clone https://github.com/fejxc/academic-humanizer ~/.claude/skills/academic-
 七个层次：通用 AI 腔 → 学术论断与表达 → 必须保留的学术表达 → 论断与证据审计 → 国内学术型硕士论文模式 → 作者声音与学科适配 → 基金申请模式。技能主体以中文为主，重点检查中文学位论文中的翻译腔、章节链条、反防御性表述、图表证据和结构性硬伤。中文硕士论文常见问题与标记清单见 [`references/chinese-thesis-pitfalls.md`](references/chinese-thesis-pitfalls.md)，反防御性表述详表见 [`references/anti-defensive-zh.md`](references/anti-defensive-zh.md)，基金申请书规则见 [`references/grant-proposals.md`](references/grant-proposals.md)。审计到改写的流程定义在 [`SKILL.md`](SKILL.md)。
 
 ## 参考资料
+
+中文硕士论文规则：
+
+- [`references/chinese-thesis-pitfalls.md`](references/chinese-thesis-pitfalls.md)：中文硕士论文常见结构、证据和盲审问题。
+- [`references/anti-defensive-zh.md`](references/anti-defensive-zh.md)：反防御性表述和科学边界写法。
 
 基金申请书参考（[`references/grant-proposals.md`](references/grant-proposals.md)）提炼的是 NSF 与 NIH 申请书中*稳定*的结构。关于当前有效的硬性要求（页数限制、格式、截止日期），请查阅官方来源：
 
