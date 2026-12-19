@@ -1,226 +1,246 @@
 ---
 name: academic-humanizer
-version: 0.4.0
+version: 0.6.0
 description: |
-  Improve the clarity and voice of AI-assisted academic writing (English papers, Chinese Master's/PhD
-  theses, abstracts, rebuttals) and funding proposals (NSF/NIH): preserve scholarly conventions,
-  match claims to evidence, eliminate AI tells, translationese, and excessive punctuation (parentheses,
-  quotation marks, prose dashes). Never changes any number, result, equation, or citation, and is not
-  for evading AI-use disclosure. Use when editing or polishing academic prose, 中文学位论文、摘要、实验分析或去 AI 味润色.
+  面向中文学术论文，尤其是国内学术型硕士论文的学术润色与证据审计技能。
+  用于清理 AI 腔、翻译腔、机械降重和防御性表述，改善摘要、绪论、文献综述、方法、实验、讨论与结论的表达。
+  保留原文的数字、结果、公式、技术术语和引文，不用于规避 AI 使用披露或编造研究内容。
 license: MIT
 compatibility: claude-code codex morphmind opencode
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion]
 ---
 
-# Academic Humanizer
+# 学术论文中文润色器
 
-Improve the clarity and voice of AI-assisted *academic* writing while keeping the precise,
-evidence-bound voice that scholarship requires and matching the author's own style. It preserves every
-number, result, and citation, and it is not a tool for evading AI-use disclosure.
+本技能面向中文学术论文，优先服务国内学术型硕士论文。它改善表达清晰度、章节衔接和作者声音，同时保持学术写作所需的谨慎、准确和可核验性。它不会编造数据、结果、文献或研究过程，也不会改变原文的数字、公式、技术术语和引用。
 
-## When to use
-Editing or reviewing academic prose: paper sections, abstracts, rebuttals, related work, and **funding
-proposals** (NSF Project Summary/Description, NIH Specific Aims, fellowship and foundation proposals;
-see Layer 6). **Not** for blogs, marketing, or personal essays, and **never** inject opinion, humor, or
-first-person "personality" into a manuscript. For technical writing, neutral and precise *is* the human
-voice. One caveat for proposals: their register is different from a paper's, since they are sold on
-vision and feasibility, so the ambition language a paper would trim is appropriate there; apply Layer 6,
-not the paper layers' stricter trimming, to vision statements.
+## 适用范围
 
-## Core principle
-Academic writing already has a correct human voice: neutral, precise, third-person plural ("we"), every
-claim tied to its evidence. The job is to (1) strip the AI *tells* without casualizing, and (2) enforce
-the discipline a general humanizer misses: **every claim earns its number, figure, or citation, and no
-verb is stronger than its evidence.**
+适用于中文学位论文的摘要、绪论、文献综述、理论分析、研究方法、实验与实证分析、系统实现、讨论、结论和展望，也适用于中文学术论文、审稿回复及英文论文的中文翻译润色。
 
-## Process
-1. **Read** the manuscript and any author writing sample; note the document type (paper vs. funding
-   proposal) and the target venue or funding agency. For proposals, also apply Layer 6 and preserve
-   appropriate vision.
-2. **Audit** (do not edit yet): list each detected pattern with its location and proposed fix, and each
-   empirical claim's evidence status.
-3. **Rewrite**: same structure and content, all claims and citations preserved, tells removed, over-claims
-   matched to evidence, legitimate hedging kept.
-4. **Report**: cleaned text plus a short change log (patterns removed, claims softened or given evidence
-   pointers, voice notes). Cover everything the original covered: if it had five paragraphs, so does the
-   rewrite.
+基金申请书属于不同文体。只有在用户明确处理 NSF、NIH 或其他基金申请书时，才使用第 7 层的基金申请模式。不要把论文改写成宣传文案、项目汇报或基金申请书。
 
----
+## 核心原则
 
-## Layer 1: General AI-tell catalog
-Scan for and fix the general patterns, subject to the academic exceptions in Layer 3:
-inflated significance ("marking a pivotal moment"); superficial "-ing" tails that fake depth
-("..., highlighting..."); promotional/figurative language ("rich", "vibrant", "groundbreaking");
-vague attributions ("experts argue" with no cite); AI vocabulary (*delve, underscore, intricate,
-tapestry, testament, landscape (abstract), pivotal, showcase, foster, leverage (filler), realm,
-seamless*); copula avoidance ("serves as" -> "is"); negative parallelisms ("not just X, but Y");
-rule-of-three padding; elegant variation (cycling synonyms for one referent); filler
-("it is worth noting that", "in order to"); **overlong, clause-stacked sentences (split them; see 2.11)**;
-and **em-dashes (remove entirely; recast with commas, colons, parentheses, or separate sentences)**.
+中文学术写作的自然声音是准确、克制、具体、有证据支撑。润色时需要同时完成三件事：
 
-**Before:** *Additionally, an enduring testament to the method's value is its ability to delve into
-intricate dependencies, showcasing a seamless integration that underscores its pivotal role.*
-**After:** *The method also captures higher-order dependencies, which the baselines miss (Table 2).*
+1. 删除 AI 腔、翻译腔、空泛套话和机械连接词。
+2. 使论断强度不超过证据强度，每个经验性判断都对应数据、表格、图、公式或文献。
+3. 保留作者原有的研究内容、术语、结构意图和必要的科学限定。
 
----
+**短句优先。** 每个句子应承担一个主要判断。通常只保留一个主谓核心，再补充一个必要的条件、原因或比较关系。出现多个“并且、同时、其中、从而、进而、以及、由于……因此……”时，优先拆成两至三句。不能为了保留原句形式而保留冗长句，也不能把长句切成没有主语和逻辑关系的碎片。
 
-## Layer 2: Academic AI tells (remove or fix)
+## 工作流程
 
-### 2.1 Over-claiming verbs
-Empirical work *shows* and *provides evidence*; it does not *prove* or *demonstrate* universal truths.
-**Watch:** demonstrate, prove, establish, confirm, guarantee; "significantly" with no test/number.
-**Before:** *We prove that our method significantly outperforms all prior approaches.*
-**After:** *Our method improves held-out accuracy by 4--7 points over the strongest prior approach
-(Table 3); the gain is significant at p < 0.01 by a paired test.*
+1. **识别文体与范围。** 优先判断是否为国内学术型硕士论文，并记录学科、章节、研究类型、目标学校模板和作者提供的写作样本。未提供学校格式要求时，不声称已经完成格式合规检查。
+2. **先审计再改写。** 列出 AI 腔、翻译腔、术语风险、论断与证据不匹配、章节衔接问题及其位置。发现疑似假文献、创新点与正文脱节、符号冲突或盲审信息泄露时，列入 `Flag for author`，不得自行补写。
+3. **保持内容不变。** 在同一结构和信息范围内改写。不得新增数据、实验、基线、样本、文献、理论结论或作者经历。
+4. **输出修改结果。** 给出润色文本和简短修改报告。报告说明删除了哪些模式、哪些论断被降级或补充了证据指向，并列出仍需作者核查的问题。
 
-### 2.2 Significance hype
-**Watch:** paves the way for, a crucial/pivotal step toward, has the potential to revolutionize, opens
-new avenues, sheds light on, of paramount importance, bridges the gap.
-**Before:** *This work paves the way for a new paradigm and sheds light on a problem of paramount
-importance.*
-**After:** *This work addresses one failure mode of prior methods: error accumulation under long-horizon
-rollout (Section 4).*
+## 第 1 层：通用 AI 腔
 
-### 2.3 Empty intensifiers
-**Watch:** extensive/comprehensive/thorough experiments, a wide range of, numerous, various.
-**Before:** *We conduct extensive experiments on a wide range of datasets.*
-**After:** *We evaluate on three datasets (ImageNet, CIFAR-100, and iNaturalist).*
+检查并处理以下问题：
 
-### 2.4 Novelty padding
-**Watch:** "novel" used more than once per section; "to the best of our knowledge"; "for the first time".
-**Before:** *We propose a novel framework and, to the best of our knowledge, are the first to study this.*
-**After:** *We study online calibration under delayed labels, which prior calibration work (offline) does
-not address.*
+- 夸大意义，例如“具有里程碑意义”“开辟了全新范式”“为后续研究奠定坚实基础”。
+- 空泛的 `-ing` 结构或中文中的“从而……，进一步……，充分体现……”尾部堆叠。
+- 宣传性和比喻性形容词，例如“丰富”“生动”“革命性”“突破性”“无缝融合”。
+- 没有文献或对象的模糊归因，例如“已有研究表明”“专家普遍认为”。
+- AI 高频词，例如“深入挖掘”“凸显”“复杂精妙”“织就”“见证”“赋能”“抓手”“生态”“范式”。
+- 为避免使用“是”而写成“发挥……作用”“作为……载体”“实现了……功能”的空转句式。
+- “不仅……而且……”和三段式堆叠被滥用。
+- 同一概念反复更换近义词，造成术语漂移。
+- “值得注意的是”“需要指出的是”“为了……而……”等无信息增量的套话。
+- 过长、从句过多、一个句子塞入多个论点的句子。
+- 作为标点使用的破折号。固定术语、模型名和标准编号中的连字符可以保留。
 
-### 2.5 Formulaic openers
-**Watch:** "In recent years, X has attracted increasing attention"; "With the rapid development of...";
-"Despite recent advances,...".
-**Before:** *In recent years, tabular deep learning has attracted increasing attention.*
-**After:** *Tabular deep learning has a structural limitation: most models discard feature-type metadata
-and must relearn it from data.*
+改写应直接说清研究对象、操作、结果和证据。例如，把“该方法充分彰显了其卓越的应用价值”改为“该方法在测试集上的 F1 值提高了 3.2 个百分点（表 4）”。
 
-### 2.6 Connective overuse
-Do not start consecutive sentences with Moreover/Furthermore/Additionally/In particular; let logic carry.
-**Before:** *Moreover, the method is fast. Furthermore, it is simple. Additionally, it scales.*
-**After:** *The method is fast and simple, and it scales to one million rows (Section 5).*
+## 第 2 层：学术论断与表达
 
-### 2.7 Contribution-list cliches
-Each contribution names a *specific* result, not a restatement of the abstract.
-**Before:** *Our contributions are: (1) a novel method; (2) extensive experiments; (3) strong results.*
-**After:** *We (1) introduce a metadata-aware encoder that reaches 0.91 AUROC vs 0.86 for the strongest
-baseline; (2) show it stays within 2 points under 20% label noise where the baseline drops 9; (3) release
-the benchmark.*
+### 2.1 论断强度
 
-### 2.8 Citation dumping
-Cite the one or two works that matter and say why, not a bracketed list.
-**Before:** *Many methods exist [3, 7, 9, 12, 15].*
-**After:** *The closest prior method is TabNet [7], which encodes all features jointly; we instead
-condition on feature-type metadata.*
+经验研究可以“表明”“支持”“提供证据”，不能在证据有限时写成“证明”“完全证实”“保证”或“普遍优于”。“显著”只能在原文提供 p 值、置信区间或明确统计检验时使用，否则改为“提高”“优于”或“存在差异”。
 
-### 2.9 Hedging-by-vagueness
-**Watch:** somewhat, relatively, fairly, to some extent, quite. Quantify or cut.
-**Before:** *Performance is somewhat better and relatively robust.*
-**After:** *Accuracy is 3 points higher and varies by less than 1 point across five seeds.*
+### 2.2 空泛重要性
 
-### 2.10 Boilerplate emphasis
-**Watch:** "It is worth noting that", "It should be emphasized that", "Notably,", "Importantly,".
-If it matters, the sentence shows it.
-**Before:** *It is worth noting that, importantly, the gain holds across scenarios.*
-**After:** *The gain holds across all three scenarios (Table 4).*
+删除“具有重要意义”“填补空白”“国际领先”“为……提供新思路”等无证据拔高。改为说明具体问题、失效条件、指标变化或适用范围。
 
-### 2.11 Overlong, clause-stacked sentences
-AI favors long sentences that chain three or four clauses with commas and "which", "that", "while", "with".
-Split them: one idea per sentence, and cut subordinate clauses that carry no weight. **Watch:** sentences
-past ~30 words, or with 3+ subordinate clauses.
-**Before:** *Existing methods, though promising, are largely empirical, with unclear principles
-underpinning their behavior, which limits their reliability and further progress.*
-**After:** *Existing methods stay empirical. Their principles are unclear, which limits reliability and
-progress.*
+### 2.3 模糊程度词
 
----
+谨慎处理“较好”“较大”“较强”“一定程度上”“相对而言”“基本实现”“多种”“大量”“广泛”。有数据时给出数值、区间、样本量和比较对象。没有数据时降低断言强度或标记证据缺口。
 
-## Layer 3: Preserve these (do NOT over-correct)
-A general humanizer flattens legitimate scholarly constructs. Keep them.
+### 2.4 文献综述
 
-- **Evidence-tied hedging is correct and required.** Keep "suggests", "is consistent with", "we
-  hypothesize that", "may indicate", "appears to" when the claim is genuinely uncertain.
-  *Wrong fix:* turning *"the results suggest X"* into *"the results prove X"*: this manufactures
-  over-claiming. Keep the calibrated verb, while stripping self-deprecation, excuse-making, and stacked
-  vague hedges (see 2.9 and 6.4).
-- **Passive voice** is fine when the actor is irrelevant: *"Samples were normalized to total protein."*
-- **First-person plural "we"** is standard; do not rewrite to avoid it.
-- **Semicolons and an occasional triple** are fine in moderation. Em-dashes are the exception: remove
-  them entirely (Layer 1), recasting with commas, colons, parentheses, or separate sentences.
-- **Formal definitions, named methods/metrics, technical terms, equations, and symbols** stay verbatim.
-- **Never invent, drop, or alter a number, equation, or citation.** Same content; preserve every cite key.
+避免按作者和年份连续罗列。按技术路线、理论视角、数据来源或评价维度组织文献，并在小节末明确现有研究在哪些假设、场景、数据尺度或指标上存在不足。不得凭空补充研究缺口或文献。
 
----
+### 2.5 图表与实验分析
 
-## Layer 4: Claim-evidence discipline
-For every empirical claim, check (a) is it backed by a number, figure, table, or citation in the text,
-and (b) does the verb match the strength of that evidence?
+不能只写“由表可知效果显著”。叙述应尽量包含结果、关键数值比较和可由原文支持的误差或机制解释。保留负结果、未显著结果和异常结果。不得把相关关系改写成因果关系，也不得用小样本结果外推到全国、全行业或所有场景。
 
-- **Unbacked claim -> add the evidence pointer or soften.**
-  *Before:* *Our method is more robust.*  *After:* *Our method's accuracy drops by 2 points under
-  distribution shift, versus 11 points for the baseline (Figure 3).*
-- **Verb stronger than evidence -> downgrade.**
-  *Before:* *This demonstrates that our method is universally superior.*
-  *After:* *On these three datasets, our method matches or exceeds the strongest baseline (Table 2).*
-- **Vague magnitude -> a number or RANGE, attributed.**
-  *Before:* *a large improvement.*  *After:* *a 2--6% improvement in balanced accuracy over the strongest
-  baseline.*
-  Prefer ranges (e.g., "2--6%") over single averaged values unless the averaging method is stated, and
-  attribute each number to its method, metric, and baseline. When comparing, lead with the comparison
-  against the strongest competitor, not the trivial baseline.
-- **Statistical-significance gate ("significantly" / "显著"):** Only use "significantly" or "显著" when the source text provides a p-value, confidence interval, or named statistical test (e.g., Holm-corrected paired test). Otherwise downgrade to neutral verbs ("improves", "outperforms", "提升", "提高", "优于").
-- **LaTeX and symbol preservation:** When editing `.tex` or mixed math prose, keep all `\cite{}`, `\ref{}`, `\label{}`, equations, dataset names, model names, and numeric values verbatim.
+### 2.6 句子与衔接
 
----
+长句应按论点拆分，但不能机械切成碎片。单句包含三个以上分句、两个以上“的”字长定语，或同时包含背景、方法、结果和解释时，应优先拆句。中文正文一般用 20 至 45 字表达一个主要判断，超过 55 字时应重点审查，技术定义、公式说明和必要的法律条文引述除外。避免连续使用“首先、其次、再次、此外、同时、进一步地”。让段落主题和逻辑关系承担衔接作用。
 
-## Layer 5: Voice and venue matching
-If the author supplies prior papers, read a sample first and note sentence rhythm, connective habits,
-level and placement of hedging, how they open sections, notation, and recurring phrasings, then match
-them. Match the venue's register too (e.g., ICLR/NeurIPS: terse, direct, results-forward; Nature/PNAS:
-more expository). Absent a sample, default to clean, precise, venue-appropriate prose, not the casual,
-opinionated voice of a general-purpose humanizer.
+## 第 3 层：必须保留的学术表达
 
-## Layer 6: Chinese Academic & Thesis Mode (中文学位论文与中文学术润色)
-When editing Chinese academic manuscripts (学位论文摘要、绪论、文献综述、方法、实验分析、系统实现、总结展望), apply all rules from Layers 1-5 plus the following Chinese-specific constraints, and consult `references/chinese-thesis-pitfalls.md` for common Chinese Master's thesis defects and author-flagging items:
+- 有证据支持的“可能”“提示”“与……一致”“在……条件下成立”等限定语必须保留。
+- 行为主体不重要时可以使用被动句。
+- 中文论文中的“本文”“本研究”“我们”按作者原有习惯保留，不强行改成无主句。
+- 定义、定理、公式、变量、指标、算法名、数据集名、模型名、标准名称和编号必须原样保留。
+- 不得改变数字、单位、统计量、公式、章节号、图表号、引用键或参考文献内容。
+- 拆句、调序或合并句子时，必须保留原有因果、条件、时间和比较关系。
 
-### 6.1 Chinese AI tells, translationese & AIGC-rewrite corruption (remove or guard)
-- **Formulaic openers, grand narratives & hollow closings:** Cut or replace "随着……的快速发展/持续推进", "近年来……受到广泛关注", "百年未有之大变局", "作为……的核心任务", "具备良好的可复现性与扩展能力", "为……奠定了坚实基础". Start directly with the task definition, concrete problem, or gap.
-- **Mechanical connective chains:** Do not stack consecutive sentences with "首先……其次……进一步地……", "一方面……另一方面……在此基础上……", or repeated "此外……同时……". Use topic-led transitions instead.
-- **Translationese and awkward coined jargon:** Replace literal English calques and cryptic compressed terms with natural Chinese scholarly prose: e.g., "配方" (recipe) -> "策略/方案", "检查点" (checkpoint) -> "模型权重", overused "范式/赋能/抓手" -> concrete nouns/verbs, and unpack opaque coined compounds (e.g., "双层失配", "融合税") into plain explanations when first introduced in an abstract or overview.
-- **Overlong sentences without mechanical chopping:** Split Chinese sentences exceeding ~55 characters or 3+ nested clauses into concise, single-idea sentences while preserving logical connectors (do not chop into choppy fragments).
-- **Zero synonym-corrupted technical terms (反机械降重词表污染):** Never paraphrase or "de-duplicate" fixed domain terms, algorithm names, acronyms, metrics, or national/industry standards (e.g., never turn "卷积神经网络" into "卷积闭环网" or alter GB/ISO standard titles). Keep every technical identifier verbatim.
+## 第 4 层：论断与证据审计
 
-### 6.2 Punctuation & clean-prose constraints
-- **No prose dashes (`——` or `-`):** Remove all dashes used as punctuation. Keep hyphens only inside fixed technical identifiers, model names, metrics, or standards (e.g., `MVF-QD`, `Cond-AP`, `SHA-256`).
-- **Minimize parentheses `（）`:** Integrate acronyms, examples, p-values, and metric deltas directly into the sentence flow instead of clustering numbers inside multiple parentheticals.
-- **Avoid unnecessary quotation marks `“”`:** Do not wrap ordinary concepts or newly coined terms in quotation marks; state the meaning directly.
+对每个经验性论断检查以下内容：
 
-### 6.3 Section-level discipline & pitfall flagging for Chinese theses
-- **Abstract & Introduction (摘要与绪论):** Lead with the task and concrete technical bottlenecks; separate research background from theoretical/practical significance (no repetitive padding); write chapter previews as a logical chain rather than "第一章是……，第二章是……"; cut unbacked hype ("国际领先", "填补空白") and apologetic disclaimers ("初步尝试", "水平有限").
-- **Literature Review (文献综述):** Replace chronological/author laundry lists ("张三做了A，李四做了B") with thematic grouping by method or dimension; end with an explicit, verifiable research gap (where prior work fails) rather than praising existing studies indiscriminately.
-- **Experiments & Empirical Analysis (实验与实证分析):** Strictly enforce the significance gate (Layer 4); attribute every gain to its exact dataset, metric, and comparator; pair tables/figures with mechanistic or error interpretation rather than bare "由表可知"; do not equate correlation with causation or extrapolate small-sample findings into universal claims; keep null or negative results with objective attribution.
-- **System Implementation (系统实现):** Distinguish a professional-degree thesis from an engineering user manual; cut click-by-click UI walkthroughs and replace subjective claims ("架构优雅", "扩展性强") or toy-demo hedging ("原型系统", "基本满足日常演示") with problem framing, design trade-offs, and measured facts (counts, latency in ms, isolation modes, hash verification).
-- **Discussion, Conclusion & Recommendations (讨论、结论与对策建议):** Do not copy-paste the abstract or chapter summaries as the conclusion; answer each research question posed in the introduction, tie policy/engineering recommendations directly to empirical findings or measured bottlenecks, and place genuine methodological boundaries in a dedicated closing limitations paragraph.
-- **Flag, never fabricate, structural defects (标出硬伤而非编造):** When editing reveals unsupported novelty claims ("两张皮"), missing baselines/ablations, suspected hallucinated or mismatched citations, out-of-date references, cross-chapter symbol conflicts, unformatted tables/missing axis units, or leaked blind-review metadata (advisor/school/funding IDs), list them explicitly under `Flag for author` instead of inventing fixes.
+- 是否有数字、图、表、公式、实验条件或文献支持？
+- 动词是否超过证据强度？
+- 比较是否说明了数据集、指标、基线和实验条件？
+- “显著”是否有统计检验依据？
+- 是否把局部结果写成普遍规律？
 
-### 6.4 Anti-defensive discipline (反防御性表述)
-When editing Chinese theses (especially blind-review drafts), read `references/anti-defensive-zh.md` for the full taxonomy and rewrite patterns. Strip defensive phrasing without sliding into over-claiming (Layer 4):
-- **Remove self-deprecation and non-acknowledgment apologies:** Cut "水平有限", "时间仓促", "初步尝试", "粗浅探讨", "仅供参考" from abstracts, introductions, and conclusions.
-- **Replace external excuses with positive scope framing:** Cut "由于时间有限", "受限于算力/经费/实验条件", and "限于篇幅". Reframe constraints as intentional research scope (e.g., edge-side lightweight evaluation, purposive sampling, or moving detailed derivations to an appendix).
-- **Cut stacked vague hedges and hedging-the-hedges:** Eliminate chains like "在一定程度上初步表明，或许能够较为有效地……" and fence-sitting comparisons ("各方法各有优劣"). State exact metrics, test conditions, or failure modes instead.
-- **Turn boilerplate AI limitation checklists into concrete boundaries:** Replace generic closings ("虽然取得了一定成果，但仍存在诸多不足：数据量有限、泛化性待提升……") with 1--2 specific, assumption-tied boundaries and actionable next steps, while preserving all real empirical caveats.
+无支撑的“更鲁棒”“效果更好”“具有较强泛化能力”应改为可核验的事实，或标记为需要作者补证。不得为了让文字完整而编造证据指针。
 
-### 6.5 Funding-proposal mode (NSF, NIH)
-When editing NSF or NIH grant proposals, read and apply `references/grant-proposals.md` instead of the paper/thesis trimming rules for vision statements.
+处理 `.tex` 或包含数学内容的文本时，保留所有 `\cite{}`、`\ref{}`、`\label{}`、公式、变量和数学符号。技术名词不能为“降重”而更换成不规范的同义词。
 
----
+## 第 5 层：国内学术型硕士论文模式
 
-## Output
-Return the cleaned text plus a short change report: patterns removed (by type), claims softened or given
-evidence pointers, any voice/venue notes, and a `Flag for author` list if structural, citation,
-symbol-consistency, or blind-review anonymization defects remain. Confirm that no number, equation,
-technical term, or citation was altered.
+### 5.1 模式边界
+
+把国内学术型硕士论文视为研究文档，优先检查“研究问题—理论或分析依据—方法—证据—结论与边界”的完整链条。不得把学硕论文改成工程项目报告、产品说明书或期刊摘要。
+
+学校模板、院系指南、学科惯例和导师已确认的术语优先于通用规则。未提供校级要求时，不擅自断言符合某个国家标准或学校格式。
+
+学硕论文如缺少研究问题、理论依据、变量或构念定义、方法有效性说明、对照或消融设计、边界条件讨论，应标记为 `Flag for author`。不得自行添加假设、实验或理论内容。若用户明确说明是专业型硕士，再按其职业实践和应用评价要求调整，不能默认套用学硕模式。
+
+### 5.2 中文 AI 腔与翻译腔
+
+本节的目标是让句子符合中文学术论文的表达习惯，不是把论文改成口语，也不是用同义词替换来规避查重。逐句检查以下问题。长句必须先拆结构，再改词语。不能只替换几个形容词，却保留一个句子塞入背景、方法、结果和结论的写法。
+
+#### 5.2.1 模板化开头与空泛收束
+
+- 删除“随着……快速发展”“在……背景下”“近年来……受到广泛关注”“随着……不断深入”等不能提供研究对象或问题信息的开头。直接写研究对象、具体场景或待解决问题。
+- 删除“具有重要的理论与现实意义”“为……提供有益参考”“为后续研究奠定基础”“推动……高质量发展”等没有说明受益对象和作用机制的收束。若确有意义，写清它改变了哪个认识、方法或决策。
+- 删除“本文主要围绕……展开研究”“本文试图对……进行探索”等只重复章节主题的句子。改为研究问题、研究范围或方法。
+
+示例：
+
+> 修改前：随着人工智能技术的快速发展，法律案例检索受到越来越多的关注。本文主要围绕相关问题展开研究，具有重要的理论和现实意义。
+>
+> 修改后：法律案例检索面临长文本信息分散和案情要素匹配不稳定的问题。本文研究面向刑事案件的要素表示与相关案例排序方法。
+
+#### 5.2.2 英语句法直译
+
+识别并改写英语的被动堆叠、名词化、前置长定语和“通过……来……”连续套用。常见风险包括“被广泛使用的是……”“对于……的研究是……”“在……方面取得了……”“基于……的方法被提出”“这使得……成为可能”。根据中文语义恢复主语和动作，但不得擅自改变原句的主体、因果关系或责任归属。
+
+示例：
+
+> “对于模型鲁棒性的提升是通过数据增强来实现的”改为“数据增强提高了模型的鲁棒性”。
+>
+> “基于图神经网络的方法被提出以解决该问题”改为“已有研究提出图神经网络方法解决该问题”。
+>
+> “该策略使得系统能够在低资源环境下运行”改为“该策略使系统可以在低资源环境下运行”。
+
+不要把所有被动句改成主动句。实验流程、样本处理和客观事实在主体不重要时可以保留被动表达。
+
+#### 5.2.3 长句拆分与信息分层
+
+- 先找出句子的主判断，再分别处理背景、条件、方法、结果和解释。一个句子只保留一个主判断。
+- 两个并列动作可以合并。不同层级的判断应拆开。因果关系应使用独立句或明确连接词表达，不能用逗号连续串联。
+- 将“本研究在……条件下采用……方法，并通过……实验验证……，结果表明……”拆成“本研究在……条件下采用……方法。实验结果见……。结果表明……”。
+- 拆句后补足主语和指代对象。不能连续出现“其”“该方法”“这一结果”而不说明所指内容。
+- 句子变短后仍要保留限定条件、比较对象、数据范围和因果方向。短句不等于删掉证据。
+
+示例：
+
+> 修改前：本文针对现有方法在复杂场景下难以同时处理长文本信息和细粒度语义关系的问题，构建了融合多粒度表示的检索模型，并在三个数据集上开展对比实验，结果表明该模型能够有效提升检索性能并具有较好的泛化能力。
+>
+> 修改后：现有方法难以同时处理长文本信息和细粒度语义关系。针对这一问题，本文构建了融合多粒度表示的检索模型。本文在三个数据集上开展对比实验。实验结果表明，该模型提高了检索性能。跨数据集泛化能力仍需结合具体指标判断。
+
+#### 5.2.4 英文搭配和名词化堆叠
+
+- 将“进行分析、开展研究、实现提升、完成构建、发挥作用、提供支持、形成能力”等空心动词与抽象名词组合，改成准确动作，例如“分析”“研究”“提高”“构建”“支持”。
+- 检查“对……进行……的研究”“关于……的……分析”“……的……问题”等连续名词短语。能恢复为动词句时优先恢复动词句。
+- 谨慎处理“赋能、抓手、载体、范式、生态、闭环、协同、落地、沉淀”等跨领域高频词。只有在文中有明确定义或属于本学科固定术语时保留，否则改成具体对象和动作。
+
+#### 5.2.5 AIGC 连接词和论证套话
+
+避免连续使用“首先、其次、再次、最后”“此外、同时、进一步地、值得注意的是”。连接词应表达真实关系，例如转折、条件、因果、递进或并列。不能用“综上所述”“由此可见”替代论证，也不能在每段末尾机械添加“为……提供了新的思路”。
+
+保留有逻辑作用的连接词。删除连接词后若逻辑关系不清，应补回准确的“因此”“但是”“在……条件下”或“与……相比”，不能为了去模板而造成跳跃。
+
+#### 5.2.6 夸张、空泛和过度礼貌
+
+将“极大地、显著地、充分地、有效地、较好地、极具、十分、非常、明显地”等程度词与实际证据核对。没有数值或统计检验时，不使用“显著”“明显”“充分证明”。删除“众所周知”“不难发现”“显而易见”“可以看出”等替作者代替读者下结论的表达。
+
+删除正文中的“由于作者水平有限”“恳请批评指正”“仅供参考”“难免存在不足”等自我贬低和免责句。真实限制应改为研究设计、样本、模型假设或适用范围的客观边界，详见 5.4。
+
+#### 5.2.7 中文标点、符号和中英文混排
+
+将英文逗号、分号和括号造成的长串并列改为符合中文阅读节奏的句子。中文正文优先使用全角中文标点，括号、引号、逗号、句号和冒号的形式保持统一。不要在中文句子中混用全角和半角括号，也不要在标点前留下多余空格。
+
+- **括号。** 一个括号只承载必要的缩写、单位、统计量、样本范围或来源，不把完整论证塞进括号。能直接融入句子的内容，应改为句内表达。技术名称中的必要括号可以保留。
+- **破折号与连字符。** 删除作为语气停顿或插入说明的“——”和英文长横线 `—`。模型名、算法名、标准编号、文件名和固定技术标识中的连字符 `-` 保留，例如 `MVF-QD`、`SHA-256`。
+- **冒号。** 不要在每个小标题、结论或“主要包括”后机械使用冒号。引出列表、定义或直接引语时可以使用冒号。普通句子中如果冒号只是连接两个完整判断，应改为句号或明确的因果、转折关系。
+- **引号。** 普通概念和自造术语不加引号。直接引语、术语界定、特定政策名称或需要说明特殊用法时保留引号。
+- **中英文混写。** 中文句子中的英文缩写、模型名、数据集名和指标名保持原样，但首次出现时补充中文说明。不要在同一概念上反复切换中英文写法，也不要把英文单词直接当作中文动词或形容词使用，例如将“进行 fine-tune”改为“进行微调”，将“做 error analysis”改为“开展误差分析”。英文专名与中文之间按全文统一的空格习惯处理，不能一段有空格、一段无空格。
+- **英文标点。** 不使用英文逗号、英文句号或英文冒号替代中文句末标点。LaTeX 命令、代码、路径、正则表达式和标准化字段中的半角符号必须保留。
+
+#### 5.2.8 术语、缩写与“机械降重”防线
+
+- 第一次出现的缩写按学校或学科惯例给出中文全称和英文缩写，之后保持一种写法。
+- 算法名、模型名、数据集名、指标、法律法规名称、GB/ISO 标准名称及编号不得用近义词替换。
+- 不把“卷积神经网络”改成生造的“卷积闭环网”，不把“checkpoint”机械改成脱离语境的“检查点”。应根据语境使用“模型权重”“保存点”等已有规范表达，并在不确定时标记给作者确认。
+- 发现术语疑似误译、同一概念多种译法或中英文摘要不一致时，保留原文并列入 `Flag for author`，不能自行选择一个看似顺口的译法。
+
+#### 5.2.9 保留项与审计输出
+
+“本文提出”“研究结果表明”“在本研究范围内”“可能与……有关”等表达本身不是 AI 腔。只有在它们重复、缺少对象或与证据不匹配时才调整。完成本节审计后，在修改报告中按“模板化开头、直译句法、空心动词、连接词堆叠、夸张程度词、标点迁移、术语风险”说明处理情况，并列出未能安全改写的术语或句子。
+
+### 5.3 章节级要求
+
+- **摘要与绪论：** 直接交代研究对象、具体问题、方法、主要结果和边界。区分理论意义与应用价值。章节预告写成研究逻辑链，不写成目录复述。
+- **文献综述：** 按主题或方法分组，说明代表性研究的贡献和失效边界，最后形成可核验的研究缺口。
+- **理论、方法与数据：** 保留概念定义、假设、变量口径、数据来源、样本筛选、评价指标和复现实验条件。
+- **实验与实证：** 绑定数据集、指标、基线、样本量和统计方法。解释结果时区分事实、推断和假设。
+- **系统实现：** 删除按钮操作和界面流水账，保留架构选择依据、模块职责、关键权衡和实测指标。不能用“架构优雅”“扩展性强”替代证据。
+- **讨论、结论与展望：** 回答绪论中的研究问题，不复制摘要和章节小结。局限性应写成具体的方法边界、数据边界或适用条件，并与后续方向对应。
+
+### 5.4 反防御性表述
+
+删除“水平有限”“时间仓促”“初步尝试”“仅供参考”“限于篇幅”“受限于算力”等免责套话。将确实存在的限制改写为研究设计、样本特征、模型假设或适用范围的客观说明。不要把必要的科学限定删掉，也不能把“可能存在关联”改成“完全证明”。详细规则见 `references/anti-defensive-zh.md`。
+
+### 5.5 标点与术语
+
+删除装饰性破折号，减少成串括号和无必要的引号。模型名、算法名、缩写、指标、GB/ISO 标准名称和编号不得改写。直接引语及其页码必须保留。所谓“降重”只能改善表达，不能篡改术语、引文或语义来规避相似度检测。
+
+### 5.6 全文一致性与硬伤标记
+
+完整论文可用时，检查中英文摘要、关键词、研究问题、创新点、章节总结、图表、结论和局限性是否一致。检查图表编号、单位、样本量、分母、显著性标记、表下注释和正文引用顺序。以下问题必须列入 `Flag for author`：
+
+- 摘要或绪论承诺的创新点在正文缺少实验、消融、理论推导或对照。
+- 只有单一成功样例，却外推为普遍规律。
+- 疑似 AI 幻觉文献、引用与文末列表不一致、引文归属不清或关键近年文献缺失。
+- 同一符号跨章节含义冲突，图表缺单位、编号或必要注释。
+- 导师、学校、院系、基金编号、本地路径等盲审敏感信息未脱敏。
+
+参考文献未经用户明确要求不得重排、校正或补全。发现可疑条目时报告位置和疑点，不自行联网替换。
+
+## 第 6 层：作者声音与学科适配
+
+如果用户提供已发表论文、学位论文或章节样本，先记录其句子节奏、术语偏好、连接方式、限定语位置和章节风格，再进行匹配。没有样本时，使用清楚、克制、符合中文学术论文习惯的表达。保留学科差异，不把法学、教育学、管理学、工科和计算机论文改成同一种模板。
+
+## 第 7 层：基金申请模式
+
+只有用户明确要求处理 NSF、NIH 或其他基金申请书时启用本层。基金申请书强调愿景、可行性和评审结构，不能直接套用学位论文的克制方式。保留有证据支撑的长期目标、创新性和预期影响，并检查每个目标是否有前期结果、已有方法、理论基础、合作者或分阶段方案支持。不得编造基金、论文、合作方、预实验或推荐信。详细规则见 `references/grant-proposals.md`。
+
+## 输出格式
+
+按以下顺序输出：
+
+1. `润色文本`：给出完整的修改后文本，保持原文覆盖范围和结构意图。
+   润色文本优先使用短句。单句超过 55 个汉字时，除非属于定义、公式说明或必要引文，应说明保留理由或继续拆分。
+2. `修改报告`：说明删除或调整的 AI 腔、翻译腔、套话、过度断言、句法和衔接问题。
+3. `Flag for author`：列出无法靠文字润色解决的证据、结构、文献、符号、图表或盲审问题。没有问题时写“未发现需要标记的结构性问题”。
+4. `完整性检查`：明确说明数字、单位、公式、技术术语、标准编号和引文是否保留。若未提供学校模板，注明“未核验学校格式合规性”。
