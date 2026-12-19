@@ -5,7 +5,7 @@
 <img src="assets/banner.svg" alt="Academic Humanizer：面向 AI 辅助学术草稿的个性化编辑，保留你的声音与每个论断、数字和引文" width="860">
 
 [![license](https://img.shields.io/badge/license-MIT-2f8f57?style=flat-square)](LICENSE)
-&nbsp;![version](https://img.shields.io/badge/version-0.6.1-2f8f57?style=flat-square)
+&nbsp;![version](https://img.shields.io/badge/version-0.6.2-2f8f57?style=flat-square)
 &nbsp;![skill](https://img.shields.io/badge/skill-Chinese_Master's_theses-1c1a15?style=flat-square)
 &nbsp;![focus](https://img.shields.io/badge/focus-中文学术论文-555?style=flat-square)
 
