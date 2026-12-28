@@ -5,7 +5,7 @@
 <img src="assets/banner.svg" alt="Academic Humanizer: personalized editing for AI-assisted academic drafts, keeping your voice and every claim, number, and citation intact" width="860">
 
 [![license](https://img.shields.io/badge/license-MIT-2f8f57?style=flat-square)](LICENSE)
-&nbsp;![version](https://img.shields.io/badge/version-0.4.0-2f8f57?style=flat-square)
+&nbsp;![version](https://img.shields.io/badge/version-0.7.0-2f8f57?style=flat-square)
 &nbsp;![skill](https://img.shields.io/badge/skill-papers_theses_and_grant_proposals-1c1a15?style=flat-square)
 &nbsp;![built by](https://img.shields.io/badge/built_by-NSF,_CAREER,_NIH_R01-555?style=flat-square)
 
@@ -84,7 +84,7 @@ example, an NIH Specific Aims page, and a funded NSF CAREER summary. Chinese the
   name, dataset, and number verbatim.
 - **Has a separate mode for grant proposals (NSF, NIH):** it keeps the vision a paper would trim, and
   spends most of the effort on the first pages, since that's what reviewers score. The full playbook
-  lives in [`references/grant-proposals.md`](references/grant-proposals.md), loaded via Layer 6.5.
+  lives in [`references/grant-proposals.md`](references/grant-proposals.md), loaded via Layer 8.
 
 ## Install
 
@@ -111,14 +111,17 @@ personalized, not a one-size-fits-all filter.
 
 ## How it works
 
-Six layers: general AI-tell catalog → academic-specific tells → preserve scholarly conventions →
+Eight layers: general AI-tell catalog → academic-specific tells → preserve scholarly conventions →
 claim↔evidence matching (with a statistical-significance gate and LaTeX/symbol preservation) →
-voice/venue calibration → Chinese academic & thesis mode (translationese, punctuation, section-level
-and anti-defensive discipline). The Chinese thesis pitfalls reference lives in
-[`references/chinese-thesis-pitfalls.md`](references/chinese-thesis-pitfalls.md) (Layer 6), the
-Chinese anti-defensive playbook lives in [`references/anti-defensive-zh.md`](references/anti-defensive-zh.md)
-(Layer 6.4), and NSF/NIH proposal mode lives in [`references/grant-proposals.md`](references/grant-proposals.md)
-(Layer 6.5). The audit→rewrite loop is defined in [`SKILL.md`](SKILL.md).
+Chinese academic & thesis mode (translationese, punctuation, section-level and anti-defensive
+discipline) → narrative positioning and experiment organization → voice/venue calibration →
+NSF/NIH proposal mode. The Chinese thesis pitfalls reference lives in
+[`references/chinese-thesis-pitfalls.md`](references/chinese-thesis-pitfalls.md), the Chinese
+anti-defensive playbook lives in [`references/anti-defensive-zh.md`](references/anti-defensive-zh.md),
+the narrative and experiment rules live in
+[`references/narrative-and-experiments.md`](references/narrative-and-experiments.md), and proposal mode
+lives in [`references/grant-proposals.md`](references/grant-proposals.md). The audit→rewrite loop is
+defined in [`SKILL.md`](SKILL.md).
 
 ## References
 

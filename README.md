@@ -5,7 +5,7 @@
 <img src="assets/banner.svg" alt="Academic Humanizer：面向 AI 辅助学术草稿的个性化编辑，保留你的声音与每个论断、数字和引文" width="860">
 
 [![license](https://img.shields.io/badge/license-MIT-2f8f57?style=flat-square)](LICENSE)
-&nbsp;![version](https://img.shields.io/badge/version-0.6.2-2f8f57?style=flat-square)
+&nbsp;![version](https://img.shields.io/badge/version-0.7.0-2f8f57?style=flat-square)
 &nbsp;![skill](https://img.shields.io/badge/skill-Chinese_Master's_theses-1c1a15?style=flat-square)
 &nbsp;![focus](https://img.shields.io/badge/focus-中文学术论文-555?style=flat-square)
 
@@ -49,6 +49,7 @@
 - **中文优先：** 主要服务国内学术型硕士论文，覆盖摘要、绪论、文献综述、方法、实验、讨论和结论。
 - **短句和自然中文：** 清理翻译腔、AIGC 套话、空心动词、中英文混写、括号堆叠、冒号滥用和超长句。
 - **证据边界：** 让论断强度不超过数据、图表、公式或文献支持。没有统计检验时，不把结果写成“显著”。
+- **叙事定位：** 按论证职责组织实验，把最强证据放到主线，同时保留全部主结果，不因叙事重组而隐藏负结果。
 - **内容完整性：** 保留数字、单位、公式、技术术语、标准编号、图表信息和引文，不编造数据或文献。
 - **学硕论文审计：** 检查“研究问题—理论依据—方法—证据—结论边界”链条，并对创新点脱节、疑似假文献、符号冲突和盲审信息泄露标记 `Flag for author`。
 - **基金申请模式：** 仍支持 NSF、NIH 等申请书，但属于次要模式，只在用户明确提出时启用。
@@ -75,7 +76,7 @@ git clone https://github.com/fejxc/academic-humanizer ~/.claude/skills/academic-
 
 ## 工作原理
 
-七个层次：通用 AI 腔 → 学术论断与表达 → 必须保留的学术表达 → 论断与证据审计 → 国内学术型硕士论文模式 → 作者声音与学科适配 → 基金申请模式。技能主体以中文为主，重点检查中文学位论文中的翻译腔、章节链条、反防御性表述、图表证据和结构性硬伤。中文硕士论文常见问题与标记清单见 [`references/chinese-thesis-pitfalls.md`](references/chinese-thesis-pitfalls.md)，反防御性表述详表见 [`references/anti-defensive-zh.md`](references/anti-defensive-zh.md)，基金申请书规则见 [`references/grant-proposals.md`](references/grant-proposals.md)。审计到改写的流程定义在 [`SKILL.md`](SKILL.md)。
+八个层次：通用 AI 腔 → 学术论断与表达 → 必须保留的学术表达 → 论断与证据审计 → 国内学术型硕士论文模式 → 叙事定位与实验组织 → 作者声音与学科适配 → 基金申请模式。技能主体以中文为主，重点检查中文学位论文中的翻译腔、章节链条、反防御性表述、图表证据和结构性硬伤。中文硕士论文常见问题与标记清单见 [`references/chinese-thesis-pitfalls.md`](references/chinese-thesis-pitfalls.md)，反防御性表述详表见 [`references/anti-defensive-zh.md`](references/anti-defensive-zh.md)，故事线与实验职责规则见 [`references/narrative-and-experiments.md`](references/narrative-and-experiments.md)，基金申请书规则见 [`references/grant-proposals.md`](references/grant-proposals.md)。审计到改写的流程定义在 [`SKILL.md`](SKILL.md)。
 
 ## 参考资料
 
